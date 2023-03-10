@@ -1,7 +1,3 @@
-//
-// Created by pierre on 10/03/23.
-//
-
 #include "LibraryLoader.hpp"
 #include <dlfcn.h>
 
@@ -9,11 +5,6 @@ namespace core {
 
     LibraryLoader::LibraryLoader() {
         handle = nullptr;
-    }
-
-    LibraryLoader::~LibraryLoader() {
-        if (handle)
-            closeLibrary(handle);
     }
 
     LibraryLoader::LibraryLoaderException::LibraryLoaderException(const char *message) : message(message) {}
@@ -27,26 +18,24 @@ namespace core {
         return instance;
     }
 
-    void *LibraryLoader::loadLibrary(const char *path) {
-        if (handle)
-            closeLibrary(handle);
-        void *pHandle = dlopen(path, RTLD_LAZY);
-        if (!pHandle)
+    std::shared_ptr<void> LibraryLoader::loadLibrary(const std::string &path) {
+        handle = dlopen(path.c_str(), RTLD_LAZY);
+        if (!handle) {
             throw LibraryLoaderException(dlerror());
-        return pHandle;
+        }
+        return {handle, closeLibrary};
     }
 
-    void *LibraryLoader::loadSymbol(void *pHandle, const char *symbol) {
-        void *pSymbol = dlsym(pHandle, symbol);
-        if (!pSymbol)
+    std::shared_ptr<void> LibraryLoader::loadSymbol(void *pHandle, const std::string &symbol) {
+        handle = dlsym(pHandle, symbol.c_str());
+        if (!handle) {
             throw LibraryLoaderException(dlerror());
-        return pSymbol;
+        }
+        return {handle, closeLibrary};
     }
 
     void LibraryLoader::closeLibrary(void *pHandle) {
-        int ret = dlclose(pHandle);
-        if (ret)
-            throw LibraryLoaderException(dlerror());
+        dlclose(pHandle);
     }
 
 } // core
