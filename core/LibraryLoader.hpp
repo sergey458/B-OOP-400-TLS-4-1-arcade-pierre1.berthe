@@ -10,6 +10,8 @@ namespace core {
     class LibraryLoader {
     public:
 
+        using DlHandle = std::shared_ptr<void>;
+
         class LibraryLoaderException : public std::exception {
         public:
             explicit LibraryLoaderException(const char *message);
@@ -17,16 +19,13 @@ namespace core {
         private:
             const char *message;
         };
-        static LibraryLoader &getInstance();
+
         LibraryLoader(const LibraryLoader &) = delete;
         LibraryLoader &operator=(const LibraryLoader &) = delete;
-        ~LibraryLoader() = default;
-        std::shared_ptr<void> loadLibrary(const std::string &path);
-        std::shared_ptr<void> loadSymbol(void *pHandle, const std::string &symbol);
+        static DlHandle loadLibrary(const std::string &path);
+        static DlHandle loadSymbol(void *pHandle, const std::string &symbol);
     private:
-        LibraryLoader();
         static void closeLibrary(void *pHandle);
-        void *handle;
     };
 
 } // core

@@ -3,9 +3,7 @@
 
 namespace core {
 
-    LibraryLoader::LibraryLoader() {
-        handle = nullptr;
-    }
+    using DlHandle = std::shared_ptr<void>;
 
     LibraryLoader::LibraryLoaderException::LibraryLoaderException(const char *message) : message(message) {}
 
@@ -13,29 +11,27 @@ namespace core {
         return message;
     }
 
-    LibraryLoader &LibraryLoader::getInstance() {
-        static LibraryLoader instance;
-        return instance;
-    }
-
-    std::shared_ptr<void> LibraryLoader::loadLibrary(const std::string &path) {
-        handle = dlopen(path.c_str(), RTLD_LAZY);
-        if (!handle) {
+    DlHandle LibraryLoader::loadLibrary(const std::string &path) {
+        void *handle = dlopen(path.c_str(), RTLD_LAZY);
+        if (!handle)
             throw LibraryLoaderException(dlerror());
-        }
+
         return {handle, closeLibrary};
     }
 
-    std::shared_ptr<void> LibraryLoader::loadSymbol(void *pHandle, const std::string &symbol) {
-        handle = dlsym(pHandle, symbol.c_str());
-        if (!handle) {
+    DlHandle LibraryLoader::loadSymbol(void *pHandle, const std::string &symbol) {
+        void *handle = dlsym(pHandle, symbol.c_str());
+        if (!handle)
             throw LibraryLoaderException(dlerror());
-        }
+
         return {handle, closeLibrary};
     }
 
     void LibraryLoader::closeLibrary(void *pHandle) {
-        dlclose(pHandle);
+        if (!pHandle)
+            return;
+        if (dlclose(pHandle) != 0)
+            throw LibraryLoaderException(dlerror());
     }
 
 } // core
