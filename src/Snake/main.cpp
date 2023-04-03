@@ -8,6 +8,12 @@
 #include "inputs.hpp"
 
 int main (int ac, char **av) {
-    inputsLoop();
+    Snake snake;
+
+    snake.direction = 1;
+    snake.size = 4;
+    snake.posX = 0;
+    snake.posY = 0;
+    inputsLoop(snake);
     return 0;
 }

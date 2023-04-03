@@ -17,10 +17,14 @@ class Snake {
         ~Snake();
         // direction : 0 = up, 1 = right, 2 = down, 3 = left
         int direction;
+        int size;
+        int posX;
+        int posY;
     protected:
     private:
 };
 
 void changeDirection(Snake snake, int input);
+bool checkIfPossible(Snake snake, int input);
 
 #endif /* !SNAKE_HPP_ */

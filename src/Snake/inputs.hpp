@@ -12,7 +12,7 @@
 #include <ncurses.h>
 #include "snake.hpp"
 
-int inputsLoop();
+int inputsLoop(Snake snake);
 std::string getInputs();
 int printInput(int input);
 int printInputs(std::string input);

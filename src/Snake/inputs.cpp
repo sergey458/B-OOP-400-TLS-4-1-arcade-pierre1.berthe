@@ -8,8 +8,8 @@
 #include "inputs.hpp"
 #include "snake.hpp"
 
-int inputsLoop() {
-    Snake snake = Snake();
+int inputsLoop(Snake snake) {
+    std::cout << "start" << std::endl;
     while (1) {
         checkInputs(snake, waitForInput());
         // printInputs(getInputs());
