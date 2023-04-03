@@ -179,4 +179,4 @@ _deps
 ### VisualStudioCode Patch ###
 # Ignore all local history of files
 .history
-.ionide
+.ionideupdate-archi.sh

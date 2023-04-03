@@ -31,7 +31,7 @@ namespace core {
         if (!pHandle)
             return;
         if (dlclose(pHandle) != 0)
-            throw LibraryLoaderException(dlerror());
+            exit(84);
     }
 
 } // core
