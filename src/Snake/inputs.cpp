@@ -9,7 +9,7 @@
 
 int inputsLoop() {
     while (1) {
-        printInput(waitForInput());
+        checkInputs(waitForInput());
         // printInputs(getInputs());
     }
 }
@@ -40,4 +40,21 @@ std::string getInputs() {
     std::cout << "Input: ";
     std::cin >> input;
     return input;
+}
+
+int checkInputs(int input) {
+    if (input == 122) {
+        std::cout << "Snake up" << std::endl;
+    } else if (input == 115) {
+        std::cout << "Snake down" << std::endl;
+    } else if (input == 113) {
+        std::cout << "Snake left" << std::endl;
+    } else if (input == 100) {
+        std::cout << "Snake right" << std::endl;
+    } else if (input == 27) {
+        std::cout << "Exit" << std::endl;
+    } else {
+        std::cout << "Unknown input" << std::endl;
+    }
+    return 0;
 }

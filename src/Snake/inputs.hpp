@@ -17,5 +17,6 @@ std::string getInputs();
 int printInput(int input);
 int printInputs(std::string input);
 int waitForInput();
+int checkInputs(int input);
 
 #endif /* !INPUTS_HPP_ */
