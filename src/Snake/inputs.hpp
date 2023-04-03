@@ -9,14 +9,14 @@
 #define INPUTS_HPP_
 
 #include <iostream>
-#include <iostream>
 #include <ncurses.h>
+#include "snake.hpp"
 
 int inputsLoop();
 std::string getInputs();
 int printInput(int input);
 int printInputs(std::string input);
 int waitForInput();
-int checkInputs(int input);
+int checkInputs(Snake snake, int input);
 
 #endif /* !INPUTS_HPP_ */

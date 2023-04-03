@@ -6,10 +6,12 @@
 */
 
 #include "inputs.hpp"
+#include "snake.hpp"
 
 int inputsLoop() {
+    Snake snake = Snake();
     while (1) {
-        checkInputs(waitForInput());
+        checkInputs(snake, waitForInput());
         // printInputs(getInputs());
     }
 }
@@ -42,15 +44,9 @@ std::string getInputs() {
     return input;
 }
 
-int checkInputs(int input) {
-    if (input == 122) {
-        std::cout << "Snake up" << std::endl;
-    } else if (input == 115) {
-        std::cout << "Snake down" << std::endl;
-    } else if (input == 113) {
-        std::cout << "Snake left" << std::endl;
-    } else if (input == 100) {
-        std::cout << "Snake right" << std::endl;
+int checkInputs(Snake snake, int input) {
+    if (input == 122 || input == 115 || input == 113 || input == 100) {
+        changeDirection(snake, input);
     } else if (input == 27) {
         std::cout << "Exit" << std::endl;
     } else {
