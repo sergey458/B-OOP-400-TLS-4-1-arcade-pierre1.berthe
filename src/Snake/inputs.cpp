@@ -8,9 +8,10 @@
 #include "inputs.hpp"
 #include "snake.hpp"
 
-int inputsLoop(Snake snake) {
+int inputsLoop(Snake &snake) {
     std::cout << "start" << std::endl;
     while (1) {
+        std::cout << "ladirectionduserpentest: " << snake.direction << std::endl;
         checkInputs(snake, waitForInput());
         // printInputs(getInputs());
     }
@@ -44,7 +45,7 @@ std::string getInputs() {
     return input;
 }
 
-int checkInputs(Snake snake, int input) {
+int checkInputs(Snake &snake, int input) {
     if (input == 122 || input == 115 || input == 113 || input == 100) {
         changeDirection(snake, input);
     } else if (input == 27) {

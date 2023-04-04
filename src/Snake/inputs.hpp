@@ -12,11 +12,11 @@
 #include <ncurses.h>
 #include "snake.hpp"
 
-int inputsLoop(Snake snake);
+int inputsLoop(Snake &snake);
 std::string getInputs();
 int printInput(int input);
 int printInputs(std::string input);
 int waitForInput();
-int checkInputs(Snake snake, int input);
+int checkInputs(Snake &snake, int input);
 
 #endif /* !INPUTS_HPP_ */

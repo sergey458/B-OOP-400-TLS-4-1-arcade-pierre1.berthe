@@ -24,7 +24,7 @@ class Snake {
     private:
 };
 
-void changeDirection(Snake snake, int input);
-bool checkIfPossible(Snake snake, int input);
+void changeDirection(Snake &snake, int input);
+bool checkIfPossible(Snake &snake, int input);
 
 #endif /* !SNAKE_HPP_ */

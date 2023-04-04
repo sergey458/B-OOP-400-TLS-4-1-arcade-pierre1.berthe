@@ -15,7 +15,7 @@ Snake::~Snake()
 {
 }
 
-bool checkIfPossible(Snake snake, int input) {
+bool checkIfPossible(Snake &snake, int input) {
     if (input == 122 && snake.direction != 2) {
         return true;
     } else if (input == 115 && snake.direction != 0) {
@@ -28,7 +28,7 @@ bool checkIfPossible(Snake snake, int input) {
     return false;
 }
 
-void changeDirection(Snake snake, int input) {
+void changeDirection(Snake &snake, int input) {
     if (checkIfPossible(snake, input) == false) {
         std::cout << "Snake can't go there" << std::endl;
         return;
