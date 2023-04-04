@@ -11,8 +11,9 @@
 #include <iostream>
 #include <ncurses.h>
 #include "snake.hpp"
+#include "map.hpp"
 
-int inputsLoop(Snake &snake);
+int inputsLoop(Snake &snake, Map &map);
 std::string getInputs();
 int printInput(int input);
 int printInputs(std::string input);

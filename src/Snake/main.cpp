@@ -9,11 +9,14 @@
 
 int main (int ac, char **av) {
     Snake snake;
+    Map map;
 
     snake.direction = 1;
     snake.size = 4;
     snake.posX = 0;
     snake.posY = 0;
-    inputsLoop(snake);
+    map.width = 10;
+    map.height = 10;
+    inputsLoop(snake, map);
     return 0;
 }

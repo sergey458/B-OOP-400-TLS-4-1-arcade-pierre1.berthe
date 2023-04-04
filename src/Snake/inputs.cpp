@@ -8,12 +8,14 @@
 #include "inputs.hpp"
 #include "snake.hpp"
 
-int inputsLoop(Snake &snake) {
+int inputsLoop(Snake &snake, Map &map) {
     std::cout << "start" << std::endl;
     while (1) {
-        std::cout << "ladirectionduserpentest: " << snake.direction << std::endl;
+        if (snake.posX == map.width || snake.posY == map.height) {
+            std::cout << "Game over" << std::endl;
+            return 0;
+        }
         checkInputs(snake, waitForInput());
-        // printInputs(getInputs());
     }
 }
 
