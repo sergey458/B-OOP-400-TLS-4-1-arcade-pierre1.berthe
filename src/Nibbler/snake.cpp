@@ -47,3 +47,12 @@ void changeDirection(Snake &snake, int input) {
         snake.posX += 1;
     }
 }
+
+void moveSnake(Snake &snake) {
+    for (int i = snake.size - 1; i > 0; i--) {
+        snake.posXArray[i] = snake.posXArray[i - 1];
+        snake.posYArray[i] = snake.posYArray[i - 1];
+    }
+    snake.posXArray[0] = snake.posX;
+    snake.posYArray[0] = snake.posY;
+}

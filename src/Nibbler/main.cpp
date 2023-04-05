@@ -13,8 +13,8 @@ int main (int ac, char **av) {
 
     snake.direction = 1;
     snake.size = 4;
-    snake.posX = 0;
-    snake.posY = 0;
+    snake.posX = 6;
+    snake.posY = 3;
     map.width = 10;
     map.height = 10;
     inputsLoop(snake, map);

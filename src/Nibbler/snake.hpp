@@ -20,11 +20,14 @@ class Snake {
         int size;
         int posX;
         int posY;
+        int *posXArray;
+        int *posYArray;
     protected:
     private:
 };
 
 void changeDirection(Snake &snake, int input);
 bool checkIfPossible(Snake &snake, int input);
+void moveSnake(Snake &snake);
 
 #endif /* !SNAKE_HPP_ */

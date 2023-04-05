@@ -19,10 +19,24 @@ void printMap(Map &map, Snake &snake, Apple &apple) {
                 std::cout << "S";
             else if (i == apple.posY && j == apple.posX)
                 std::cout << "A";
+            else if (i == snake.posYArray[0] && j == snake.posXArray[0])
+                std::cout << "s";
+            else if (i == snake.posYArray[1] && j == snake.posXArray[1])
+                std::cout << "s";
+            else if (i == snake.posYArray[2] && j == snake.posXArray[2])
+                std::cout << "s";
+            else if (i == snake.posYArray[3] && j == snake.posXArray[3])
+                std::cout << "s";
             else
                 std::cout << ".";
         }
         std::cout << std::endl;
+    }
+}
+
+void printSnakePos(Snake &snake) {
+    for (int i = 0; i < snake.size; i++) {
+        std::cout << snake.posXArray[i] << " " << snake.posYArray[i] << std::endl;
     }
 }
 
@@ -38,7 +52,14 @@ int inputsLoop(Snake &snake, Map &map) {
     Apple apple;
 
     apple.posX = 5;
-    apple.posY = 5;    
+    apple.posY = 5;
+    snake.posXArray = new int[snake.size];
+    snake.posYArray = new int[snake.size];
+    for (int i = 0; i < snake.size; i++) {
+        snake.posXArray[i] = snake.posX - i;
+        snake.posYArray[i] = snake.posY;
+    }
+
     while (1) {
         // printGameStatus(snake, map, apple);
         printMap(map, snake, apple);
@@ -52,6 +73,7 @@ int inputsLoop(Snake &snake, Map &map) {
             return 0;
         }
         checkInputs(snake, waitForInput(snake));
+        moveSnake(snake);
         sleep(1);
     }
 }
