@@ -35,10 +35,10 @@ void changeDirection(Snake &snake, int input) {
     }
     if (input == 122) {
         snake.direction = 0;
-        snake.posY += 1;
+        snake.posY -= 1;
     } else if (input == 115) {
         snake.direction = 2;
-        snake.posY -= 1;
+        snake.posY += 1;
     } else if (input == 113) {
         snake.direction = 3;
         snake.posX -= 1;

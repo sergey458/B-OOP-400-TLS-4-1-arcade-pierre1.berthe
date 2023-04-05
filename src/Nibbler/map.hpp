@@ -8,6 +8,8 @@
 #ifndef MAP_HPP_
 #define MAP_HPP_
 
+#include <iostream>
+
 class Map {
     public:
         Map();

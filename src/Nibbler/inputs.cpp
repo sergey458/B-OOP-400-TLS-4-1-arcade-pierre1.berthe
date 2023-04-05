@@ -10,6 +10,22 @@
 #include <unistd.h>
 #include <ctime>
 
+// map is . and snake is S and apple is A
+void printMap(Map &map, Snake &snake, Apple &apple) {
+    std::cout << "---------------------" << std::endl;
+    for (int i = 0; i < map.height; i++) {
+        for (int j = 0; j < map.width; j++) {
+            if (i == snake.posY && j == snake.posX)
+                std::cout << "S";
+            else if (i == apple.posY && j == apple.posX)
+                std::cout << "A";
+            else
+                std::cout << ".";
+        }
+        std::cout << std::endl;
+    }
+}
+
 void printGameStatus(Snake snake, Map map, Apple apple) {
     std::cout << "---------------------" << std::endl;
     std::cout << "Snake direction: " << snake.direction << std::endl;
@@ -24,6 +40,8 @@ int inputsLoop(Snake &snake, Map &map) {
     apple.posX = 5;
     apple.posY = 5;    
     while (1) {
+        // printGameStatus(snake, map, apple);
+        printMap(map, snake, apple);
         if (snake.posX == apple.posX && snake.posY == apple.posY) {
             snake.size += 1;
             apple.posX = rand() % map.width;
@@ -33,7 +51,6 @@ int inputsLoop(Snake &snake, Map &map) {
             std::cout << "Game over" << std::endl;
             return 0;
         }
-        printGameStatus(snake, map, apple);
         checkInputs(snake, waitForInput(snake));
         sleep(1);
     }

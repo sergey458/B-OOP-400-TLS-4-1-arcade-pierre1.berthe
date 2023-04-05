@@ -14,4 +14,3 @@ Map::Map()
 Map::~Map()
 {
 }
-
