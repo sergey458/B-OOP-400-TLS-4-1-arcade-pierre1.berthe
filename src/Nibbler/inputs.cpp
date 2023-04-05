@@ -15,18 +15,16 @@ void printMap(Map &map, Snake &snake, Apple &apple) {
     std::cout << "---------------------" << std::endl;
     for (int i = 0; i < map.height; i++) {
         for (int j = 0; j < map.width; j++) {
-            if (i == snake.posY && j == snake.posX)
+            int isSnake = 0;
+            for (int k = 0; k < snake.size; k++) {
+                if (i == snake.posYArray[k] && j == snake.posXArray[k]) {
+                    isSnake = 1;
+                }
+            }
+            if (isSnake == 1)
                 std::cout << "S";
             else if (i == apple.posY && j == apple.posX)
                 std::cout << "A";
-            else if (i == snake.posYArray[0] && j == snake.posXArray[0])
-                std::cout << "s";
-            else if (i == snake.posYArray[1] && j == snake.posXArray[1])
-                std::cout << "s";
-            else if (i == snake.posYArray[2] && j == snake.posXArray[2])
-                std::cout << "s";
-            else if (i == snake.posYArray[3] && j == snake.posXArray[3])
-                std::cout << "s";
             else
                 std::cout << ".";
         }
@@ -53,16 +51,15 @@ int inputsLoop(Snake &snake, Map &map) {
 
     apple.posX = 5;
     apple.posY = 5;
-    snake.posXArray = new int[snake.size];
-    snake.posYArray = new int[snake.size];
-    for (int i = 0; i < snake.size; i++) {
+    snake.posXArray = new int[5];
+    snake.posYArray = new int[5];
+    for (int i = 0; i < 5; i++) {
         snake.posXArray[i] = snake.posX - i;
         snake.posYArray[i] = snake.posY;
     }
 
     while (1) {
         // printGameStatus(snake, map, apple);
-        printMap(map, snake, apple);
         if (snake.posX == apple.posX && snake.posY == apple.posY) {
             snake.size += 1;
             apple.posX = rand() % map.width;
@@ -74,6 +71,7 @@ int inputsLoop(Snake &snake, Map &map) {
         }
         checkInputs(snake, waitForInput(snake));
         moveSnake(snake);
+        printMap(map, snake, apple);
         sleep(1);
     }
 }
