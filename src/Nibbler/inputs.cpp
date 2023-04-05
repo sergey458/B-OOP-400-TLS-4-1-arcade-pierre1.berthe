@@ -7,65 +7,85 @@
 
 #include "inputs.hpp"
 #include "snake.hpp"
+#include <unistd.h>
+#include <ctime>
 
-#include "Ncurses/NcursesSnake.hpp"
+void printGameStatus(Snake snake, Map map, Apple apple) {
+    std::cout << "---------------------" << std::endl;
+    std::cout << "Snake direction: " << snake.direction << std::endl;
+    std::cout << "Snake position: " << snake.posX << " " << snake.posY << std::endl;
+    std::cout << "Snake size: " << snake.size << std::endl;
+    std::cout << "Apple position: " << apple.posX << " " << apple.posY << std::endl;
+}
 
+int inputsLoop(Snake &snake, Map &map) {
+    Apple apple;
 
-int inputsLoop(Snake &snake, Map &map, std::string lib) {
-    //std::cout << "start" << std::endl;
+    apple.posX = 5;
+    apple.posY = 5;    
     while (1) {
+        if (snake.posX == apple.posX && snake.posY == apple.posY) {
+            snake.size += 1;
+            apple.posX = rand() % map.width;
+            apple.posY = rand() % map.height;
+        }
         if (snake.posX == map.width || snake.posY == map.height) {
-            //std::cout << "Game over" << std::endl;
+            std::cout << "Game over" << std::endl;
             return 0;
         }
-        checkInputs(snake, waitForInput(snake, map, lib), map);
+        printGameStatus(snake, map, apple);
+        checkInputs(snake, waitForInput(snake));
+        sleep(1);
     }
-    NcursesSnakeEnd();
 }
 
 int printInput(int input) {
-    //std::cout << "You have pressed: " << input << std::endl;
+    std::cout << "You have pressed: " << input << std::endl;
     return 0;
 }
 
 int printInputs(std::string input) {
-    //std::cout << "You have pressed: " << input << std::endl;
+    std::cout << "You have pressed: " << input << std::endl;
     return 0;
 }
 
-int waitForInput(Snake &snake, Map &map, std::string lib) {
-    int input = -4242;
+int waitForInput(Snake &snake) {
+    int input;
 
-    if (lib.compare("Ncurses") == 0) {
-        NcursesDisplaySnake(snake, map);
-    } else {
-        initscr();
-        cbreak();
-        input = getch();
-        endwin();
-    }
-    //if (input != 122 && input != 100 && input != 115 
-    //&& input != 113 && input != 27)
-    //    input = -4242;
+    initscr();
+    cbreak();
+    halfdelay(1);
+    input = getch();
+    if (input == ERR)
+        if (snake.direction == 0)
+            input = 122;
+        else if (snake.direction == 1)
+            input = 100;
+        else if (snake.direction == 2)
+            input = 115;
+        else if (snake.direction == 3)
+            input = 113;
+        else
+            input = 0;
+    endwin();
     return input;
 }
 
 std::string getInputs() {
     std::string input;
 
-    //std::cout << "Input: ";
+    std::cout << "Input: ";
     std::cin >> input;
     return input;
 }
 
-int checkInputs(Snake &snake, int input, Map &map) {
+int checkInputs(Snake &snake, int input) {
     if (input == 122 || input == 115 || input == 113 || input == 100) {
         changeDirection(snake, input);
     } else if (input == 27) {
-        //std::cout << "Exit" << std::endl;
+        std::cout << "Exit" << std::endl;
     } else {
-        //std::cout << "Unknown input" << std::endl;
+        std::cout << "Unknown input" << std::endl;
     }
-    //NcursesDisplaySnake(snake, map);
     return 0;
 }
