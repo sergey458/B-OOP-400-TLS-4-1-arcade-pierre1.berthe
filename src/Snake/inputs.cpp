@@ -7,15 +7,35 @@
 
 #include "inputs.hpp"
 #include "snake.hpp"
+#include <unistd.h>
+#include <ctime>
+
+void printGameStatus(Snake snake, Map map, Apple apple) {
+    std::cout << "---------------------" << std::endl;
+    std::cout << "Snake direction: " << snake.direction << std::endl;
+    std::cout << "Snake position: " << snake.posX << " " << snake.posY << std::endl;
+    std::cout << "Snake size: " << snake.size << std::endl;
+    std::cout << "Apple position: " << apple.posX << " " << apple.posY << std::endl;
+}
 
 int inputsLoop(Snake &snake, Map &map) {
-    std::cout << "start" << std::endl;
+    Apple apple;
+
+    apple.posX = 5;
+    apple.posY = 5;    
     while (1) {
+        if (snake.posX == apple.posX && snake.posY == apple.posY) {
+            snake.size += 1;
+            apple.posX = rand() % map.width;
+            apple.posY = rand() % map.height;
+        }
         if (snake.posX == map.width || snake.posY == map.height) {
             std::cout << "Game over" << std::endl;
             return 0;
         }
-        checkInputs(snake, waitForInput());
+        printGameStatus(snake, map, apple);
+        checkInputs(snake, waitForInput(snake));
+        sleep(1);
     }
 }
 
@@ -29,12 +49,24 @@ int printInputs(std::string input) {
     return 0;
 }
 
-int waitForInput() {
+int waitForInput(Snake &snake) {
     int input;
 
     initscr();
     cbreak();
+    halfdelay(1);
     input = getch();
+    if (input == ERR)
+        if (snake.direction == 0)
+            input = 122;
+        else if (snake.direction == 1)
+            input = 100;
+        else if (snake.direction == 2)
+            input = 115;
+        else if (snake.direction == 3)
+            input = 113;
+        else
+            input = 0;
     endwin();
     return input;
 }
