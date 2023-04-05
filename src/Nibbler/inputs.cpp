@@ -18,9 +18,12 @@ int inputsLoop(Snake &snake, Map &map, std::string lib) {
             //std::cout << "Game over" << std::endl;
             return 0;
         }
-        checkInputs(snake, waitForInput(snake, map, lib), map);
+        if (checkInputs(snake, waitForInput(snake, map, lib), map) != 0)
+        {
+            return 0;
+        }
     }
-    NcursesSnakeEnd();
+    //NcursesSnakeEnd();
 }
 
 int printInput(int input) {
@@ -63,6 +66,7 @@ int checkInputs(Snake &snake, int input, Map &map) {
         changeDirection(snake, input);
     } else if (input == 27) {
         //std::cout << "Exit" << std::endl;
+        return 84;
     } else {
         //std::cout << "Unknown input" << std::endl;
     }
