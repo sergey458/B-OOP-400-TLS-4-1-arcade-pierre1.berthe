@@ -10,5 +10,6 @@
 #define NCURSESSNAKE_HPP
 
 void NcursesDisplaySnake(Snake &snake, Map &map);
+void NcursesSnakeEnd(void);
 
 #endif

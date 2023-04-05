@@ -9,7 +9,6 @@
 #define SNAKE_HPP_
 
 #include <iostream>
-#include "map.hpp"
 
 // snake class
 class Snake {
@@ -25,7 +24,7 @@ class Snake {
     private:
 };
 
-void changeDirection(Snake &snake, int input, Map &map);
+void changeDirection(Snake &snake, int input);
 bool checkIfPossible(Snake &snake, int input);
 
 #endif /* !SNAKE_HPP_ */

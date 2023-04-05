@@ -10,14 +10,16 @@
 
 #include <iostream>
 #include <ncurses.h>
+#include <string>
+
 #include "snake.hpp"
 #include "map.hpp"
 
-int inputsLoop(Snake &snake, Map &map);
+int inputsLoop(Snake &snake, Map &map, std::string lib);
 std::string getInputs();
 int printInput(int input);
 int printInputs(std::string input);
-int waitForInput();
+int waitForInput(Snake &snake, Map &map, std::string lib);
 int checkInputs(Snake &snake, int input, Map &map);
 
 #endif /* !INPUTS_HPP_ */
