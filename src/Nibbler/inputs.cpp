@@ -60,16 +60,22 @@ int inputsLoop(Snake &snake, Map &map) {
 
     while (1) {
         // printGameStatus(snake, map, apple);
+        checkInputs(snake, waitForInput(snake));
         if (snake.posX == apple.posX && snake.posY == apple.posY) {
             snake.size += 1;
             apple.posX = rand() % map.width;
             apple.posY = rand() % map.height;
         }
+        for (int i = 1; i < snake.size - 1; i++) {
+            if (snake.posX == snake.posXArray[i] && snake.posY == snake.posYArray[i]) {
+                std::cout << "Game over" << std::endl;
+                return 0;
+            }
+        }
         if (snake.posX == map.width || snake.posY == map.height) {
             std::cout << "Game over" << std::endl;
             return 0;
         }
-        checkInputs(snake, waitForInput(snake));
         moveSnake(snake);
         printMap(map, snake, apple);
         sleep(1);
