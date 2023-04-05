@@ -34,22 +34,16 @@ void changeDirection(Snake &snake, int input) {
         return;
     }
     if (input == 122) {
-        std::cout << "Snake up" << std::endl;
         snake.direction = 0;
         snake.posY += 1;
     } else if (input == 115) {
-        std::cout << "Snake down" << std::endl;
         snake.direction = 2;
         snake.posY -= 1;
     } else if (input == 113) {
-        std::cout << "Snake left" << std::endl;
         snake.direction = 3;
         snake.posX -= 1;
     } else if (input == 100) {
-        std::cout << "Snake right" << std::endl;
         snake.direction = 1;
         snake.posX += 1;
     }
-    std::cout << "Snake direction: " << snake.direction << std::endl;
-    std::cout << "Snake position: " << snake.posX << " " << snake.posY << std::endl;
 }

@@ -10,13 +10,30 @@
 #include <unistd.h>
 #include <ctime>
 
+void printGameStatus(Snake snake, Map map, Apple apple) {
+    std::cout << "---------------------" << std::endl;
+    std::cout << "Snake direction: " << snake.direction << std::endl;
+    std::cout << "Snake position: " << snake.posX << " " << snake.posY << std::endl;
+    std::cout << "Snake size: " << snake.size << std::endl;
+    std::cout << "Apple position: " << apple.posX << " " << apple.posY << std::endl;
+}
+
 int inputsLoop(Snake &snake, Map &map) {
-    std::cout << "start" << std::endl;
+    Apple apple;
+
+    apple.posX = 5;
+    apple.posY = 5;    
     while (1) {
+        if (snake.posX == apple.posX && snake.posY == apple.posY) {
+            snake.size += 1;
+            apple.posX = rand() % map.width;
+            apple.posY = rand() % map.height;
+        }
         if (snake.posX == map.width || snake.posY == map.height) {
             std::cout << "Game over" << std::endl;
             return 0;
         }
+        printGameStatus(snake, map, apple);
         checkInputs(snake, waitForInput(snake));
         sleep(1);
     }

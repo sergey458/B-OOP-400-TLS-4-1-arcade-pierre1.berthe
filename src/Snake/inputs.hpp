@@ -13,6 +13,7 @@
 #include <chrono>
 #include "snake.hpp"
 #include "map.hpp"
+#include "apple.hpp"
 
 int inputsLoop(Snake &snake, Map &map);
 std::string getInputs();
