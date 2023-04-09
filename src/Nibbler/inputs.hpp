@@ -20,6 +20,6 @@ std::string getInputs();
 int printInput(int input);
 int printInputs(std::string input);
 int waitForInput(Snake &snake, Map &map, std::string lib);
-int checkInputs(Snake &snake, int input, Map &map);
+int checkInputs(Snake &snake, int input, Map &map, std::string lib);
 
 #endif /* !INPUTS_HPP_ */
